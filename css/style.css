@@ -1769,3 +1769,388 @@ footer p + p {
 .tarjeta-mision h2 {
     color: #D8C58A !important;
 }
+
+/* =========================================
+   REDISEÑO INSTITUCIONAL
+   MISIÓN · VISIÓN · FILOSOFÍA · VALORES
+========================================= */
+
+/* 05 Y 06. MISIÓN Y VISIÓN */
+
+.mision-vision-institucional {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    padding: 35px 0 90px;
+}
+
+.tarjeta-filosofia {
+    position: relative;
+    padding: 48px;
+    border-radius: 26px;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.tarjeta-filosofia::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(168,185,161,.20);
+    border-radius: 50%;
+    right: -90px;
+    bottom: -110px;
+    z-index: -1;
+    transition: transform .5s ease;
+}
+
+.tarjeta-filosofia:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 45px rgba(7,27,20,.16);
+}
+
+.tarjeta-filosofia:hover::after {
+    transform: scale(1.35);
+}
+
+.tarjeta-mision {
+    background: linear-gradient(135deg, #173F35, #24594C);
+}
+
+.tarjeta-vision {
+    background: linear-gradient(135deg, #F3F6F1, #DDE8DC);
+    border: 1px solid rgba(57,116,102,.15);
+}
+
+.tarjeta-mision h2,
+.tarjeta-mision p {
+    color: #FFFFFF;
+}
+
+.tarjeta-vision h2 {
+    color: #173F35;
+}
+
+.tarjeta-mision p {
+    color: rgba(255,255,255,.90);
+}
+
+.tarjeta-vision p {
+    color: #354D43;
+}
+
+.tarjeta-filosofia .etiqueta-seccion {
+    color: #A8B9A1;
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.filosofia-simbolo {
+    margin: 28px 0 15px;
+    color: #A8B9A1;
+    font-size: 3rem;
+    transition: transform .4s ease;
+}
+
+.tarjeta-filosofia:hover .filosofia-simbolo {
+    transform: rotate(12deg) scale(1.08);
+}
+
+.tarjeta-filosofia h2 {
+    font-family: Georgia, serif;
+    font-size: 2.4rem;
+    margin-bottom: 18px;
+}
+
+.tarjeta-filosofia p {
+    line-height: 1.85;
+    font-size: 1rem;
+}
+
+.filosofia-palabra {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 10px 17px;
+    border: 1px solid rgba(168,185,161,.65);
+    border-radius: 30px;
+    color: #A8B9A1;
+    font-size: .8rem;
+    letter-spacing: .7px;
+}
+
+/* 07. FILOSOFÍA INSTITUCIONAL */
+
+.seccion-filosofia {
+    position: relative;
+    padding: 85px 7%;
+    margin: 20px 0 70px;
+    border-radius: 30px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #173F35, #24594C);
+    color: #FFFFFF;
+}
+
+.seccion-filosofia::before {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 50%;
+    top: -210px;
+    right: -100px;
+}
+
+.seccion-filosofia::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 1px solid rgba(168,185,161,.18);
+    border-radius: 50%;
+    bottom: -160px;
+    left: -80px;
+}
+
+.filosofia-encabezado {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.filosofia-encabezado h2 {
+    color: #FFFFFF;
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.2;
+    margin: 18px 0;
+}
+
+.filosofia-encabezado p,
+.filosofia-introduccion {
+    color: rgba(255,255,255,.88);
+    line-height: 1.9;
+}
+
+.filosofia-contenido {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.filosofia-bloque {
+    padding: 30px 25px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.17);
+    backdrop-filter: blur(8px);
+    transition: transform .35s ease, background .35s ease;
+}
+
+.filosofia-bloque:hover {
+    transform: translateY(-8px);
+    background: rgba(255,255,255,.15);
+}
+
+.filosofia-numero {
+    display: block;
+    margin-bottom: 22px;
+    color: #B9CEB3;
+    font-size: 2rem;
+    font-family: Georgia, serif;
+}
+
+.filosofia-bloque h3 {
+    color: #FFFFFF;
+    font-size: 1.25rem;
+    margin-bottom: 15px;
+}
+
+.filosofia-bloque p {
+    color: rgba(255,255,255,.87);
+    font-size: .95rem;
+    line-height: 1.85;
+}
+
+.filosofia-cierre {
+    position: relative;
+    z-index: 1;
+    margin-top: 45px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255,255,255,.2);
+    color: #C8D9C2;
+    text-align: center;
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+/* 08. VALORES INSTITUCIONALES */
+
+.seccion-valores {
+    padding: 70px 0 100px;
+}
+
+.valores-encabezado {
+    max-width: 760px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.valores-encabezado h2 {
+    color: #173F35;
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin: 15px 0;
+}
+
+.valores-encabezado p {
+    color: #52675D;
+    line-height: 1.8;
+}
+
+.grupo-valores {
+    margin-bottom: 48px;
+}
+
+.grupo-valores h3 {
+    color: #24594C;
+    font-size: 1.35rem;
+    margin-bottom: 10px;
+}
+
+.grupo-valores-descripcion {
+    color: #63746A;
+    margin-bottom: 23px;
+    line-height: 1.7;
+}
+
+.valores-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.tarjeta-valor {
+    position: relative;
+    padding: 28px;
+    border-radius: 20px;
+    background: #F3F6F1;
+    border: 1px solid #DCE6DA;
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+
+.tarjeta-valor:hover {
+    transform: translateY(-6px);
+    border-color: #8EAB98;
+    box-shadow: 0 15px 35px rgba(23,63,53,.10);
+}
+
+.valor-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 18px;
+    border-radius: 14px;
+    background: #DCE8DC;
+    color: #24594C;
+    font-size: 1.4rem;
+    transition: transform .35s ease;
+}
+
+.tarjeta-valor:hover .valor-icono {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.tarjeta-valor h4 {
+    color: #173F35;
+    font-size: 1.12rem;
+    margin-bottom: 12px;
+}
+
+.tarjeta-valor p {
+    color: #52675D;
+    font-size: .94rem;
+    line-height: 1.8;
+}
+
+/* ANIMACIÓN DE ENTRADA */
+
+@keyframes aparecerInstitucional {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tarjeta-filosofia,
+.filosofia-bloque,
+.tarjeta-valor {
+    animation: aparecerInstitucional .7s ease both;
+}
+
+/* DISEÑO RESPONSIVO */
+
+@media (max-width: 900px) {
+    .filosofia-contenido {
+        grid-template-columns: 1fr;
+    }
+
+    .seccion-filosofia {
+        padding: 65px 6%;
+    }
+}
+
+@media (max-width: 700px) {
+    .mision-vision-institucional,
+    .valores-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta-filosofia {
+        padding: 32px;
+    }
+
+    .tarjeta-filosofia h2 {
+        font-size: 2rem;
+    }
+
+    .seccion-filosofia {
+        padding: 55px 25px;
+        border-radius: 22px;
+    }
+
+    .seccion-valores {
+        padding: 50px 0 70px;
+    }
+
+    .filosofia-cierre {
+        font-size: .7rem;
+        line-height: 1.8;
+        letter-spacing: 1.5px;
+    }
+}
+
+/* RESPETAR PREFERENCIAS DE MOVIMIENTO */
+
+@media (prefers-reduced-motion: reduce) {
+    .tarjeta-filosofia,
+    .filosofia-bloque,
+    .tarjeta-valor {
+        animation: none;
+        transition: none;
+    }
+}
