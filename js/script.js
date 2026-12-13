@@ -953,27 +953,28 @@ if (window.matchMedia("(pointer: fine)").matches) {
         objetivoY = evento.clientY;
     });
 
-    function animarFantasma() {
-        posicionX += (objetivoX - posicionX) * 0.13;
-        posicionY += (objetivoY - posicionY) * 0.13;
+   
+function animarFantasma() {
+    posicionX += (objetivoX - posicionX) * 0.13;
+    posicionY += (objetivoY - posicionY) * 0.13;
 
-        cursorFantasma.style.transform =
-            `translate(${posicionX}px, ${posicionY}px) translate(-50%, -50%)`;
+    cursorFantasma.style.transform =
+        `translate(${posicionX}px, ${posicionY}px) translate(-50%, -50%)`;
 
-        requestAnimationFrame(animarFantasma);
-    }
-
-    animarFantasma();
+    requestAnimationFrame(animarFantasma);
 }
-    });
-}
+
+animarFantasma();
+
+} // Cierre del if del cursor
+
+}); // Cierre del DOMContentLoaded principal
 
 // --------------------------------------------------
-// FIN DEL JAVASCRIPT
+// FIN DEL JAVASCRIPT PRINCIPAL
 // EL FANTASMA DEL TRABAJO
 // --------------------------------------------------
 
-});
 
 /* ==========================================
    ANIMACIONES AL DESPLAZARSE POR LA PÁGINA
