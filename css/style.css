@@ -1,936 +1,746 @@
+/* =====================================================
+   EL FANTASMA DEL TRABAJO
+   HOJA DE ESTILOS OFICIAL
+   ===================================================== */
 
-// ======================================================
-// EL FANTASMA DEL TRABAJO
-// Cuestionarios de autoconocimiento y bienestar laboral
-// ======================================================
+/* 1. IDENTIDAD VISUAL */
 
-document.addEventListener("DOMContentLoaded", () => {
+:root {
+    --verde-oscuro: #173F35;
+    --verde-azulado: #397466;
+    --verde-salvia: #A8B9A1;
+    --verde-medio: #6D927F;
+    --verde-profundo: #071B14;
 
-    // --------------------------------------------------
-    // 1. REFERENCIAS A LOS ELEMENTOS DE LA PÁGINA
-    // --------------------------------------------------
+    --blanco: #FFFFFF;
+    --blanco-suave: #F7F9F6;
+    --salvia-claro: #EEF2EC;
 
-    const obtener = (id) => document.getElementById(id);
+    --texto: #344B41;
+    --texto-suave: #65766C;
 
-    const elementos = {
-        // Cuestionario rápido
-        inicioRapido: obtener("inicio-rapido"),
-        contenidoRapido: obtener("contenido-rapido"),
-        resultadoRapido: obtener("resultado-rapido"),
-        preguntaRapida: obtener("pregunta-rapida"),
-        opcionesRapidas: obtener("opciones-rapidas"),
-        numeroPregunta: obtener("numero-pregunta"),
-        porcentajeRapido: obtener("porcentaje-progreso"),
-        rellenoRapido: obtener("relleno-progreso"),
-        interpretacionRapida: obtener("interpretacion-rapida"),
-        recomendacionesRapidas: obtener("recomendaciones-rapidas"),
-
-        // Cuestionario profundo
-        inicioProfundo: obtener("inicio-profundo"),
-        contenidoProfundo: obtener("contenido-profundo"),
-        resultadoProfundo: obtener("resultado-profundo"),
-        preguntaProfunda: obtener("pregunta-profunda"),
-        opcionesProfundas: obtener("opciones-profundas"),
-        numeroPreguntaProfunda: obtener("numero-pregunta-profunda"),
-        porcentajeProfundo: obtener("porcentaje-progreso-profundo"),
-        rellenoProfundo: obtener("relleno-progreso-profundo"),
-        resultadosDimensiones: obtener("resultados-dimensiones"),
-        interpretacionProfunda: obtener("interpretacion-profunda"),
-        recomendacionesProfundas: obtener("recomendaciones-profundas"),
-        graficaDimensiones: obtener("grafica-dimensiones")
-    };
-
-    // --------------------------------------------------
-    // 2. CUESTIONARIO RÁPIDO
-    // --------------------------------------------------
-
-    const preguntasRapidas = [
-        "Después de terminar mi jornada, sigo pensando en asuntos pendientes del trabajo.",
-        "Me cuesta dejar de preocuparme por situaciones laborales cuando estoy en casa.",
-        "Reviso mensajes, correos o notificaciones de trabajo durante mi tiempo libre.",
-        "Siento que las preocupaciones laborales afectan mi descanso.",
-        "Me resulta difícil concentrarme en actividades personales porque pienso en el trabajo.",
-        "Tengo dificultades para separar mi vida laboral de mi vida personal.",
-        "Durante mi tiempo libre puedo disfrutar actividades sin pensar constantemente en mis responsabilidades laborales.",
-        "Consigo dedicar tiempo a mis actividades personales sin sentir culpa por no estar trabajando."
-    ];
-
-    const opcionesRespuesta = [
-        "Nunca",
-        "Rara vez",
-        "A veces",
-        "Frecuentemente",
-        "Siempre"
-    ];
-
-    // Las preguntas 7 y 8 expresan situaciones favorables.
-    // Por ello, su puntuación se invierte para que un valor
-    // alto represente mayor dificultad percibida.
-    const preguntasRapidasInversas = [6, 7];
-
-    let respuestasRapidas = [];
-    let preguntaRapidaActual = 0;
-
-    // --------------------------------------------------
-    // 3. CUESTIONARIO PROFUNDO
-    // --------------------------------------------------
-
-    const preguntasProfundas = [
-        // Dimensión 1: Desconexión mental
-        "Al terminar mi jornada, sigo pensando en los problemas que ocurrieron en el trabajo.",
-        "Durante mi tiempo libre me cuesta dejar de pensar en mis responsabilidades laborales.",
-        "Las situaciones del trabajo continúan ocupando mi mente incluso cuando ya estoy descansando.",
-        "Me resulta difícil dejar de preocuparme por asuntos laborales al finalizar el día.",
-        "Siento que mi mente permanece conectada al trabajo aunque esté realizando actividades personales.",
-
-        // Dimensión 2: Control del tiempo libre
-        "Puedo decidir libremente cómo organizar mi tiempo después del trabajo.",
-        "Tengo la posibilidad de elegir actividades personales sin que el trabajo interfiera.",
-        "Logro establecer límites entre mis horarios laborales y mi tiempo personal.",
-        "Puedo decir que no a actividades laborales que invaden injustificadamente mi tiempo libre.",
-        "Siento que tengo control sobre la manera en que utilizo mi tiempo fuera del trabajo.",
-
-        // Dimensión 3: Relajación
-        "Después de trabajar, encuentro dificultades para sentirme tranquilo.",
-        "Al finalizar mi jornada, continúo experimentando tensión relacionada con el trabajo.",
-        "Me cuesta realizar actividades que me permitan descansar mentalmente.",
-        "Durante mi tiempo libre siento que debo mantenerme ocupado y no logro relajarme.",
-        "Tengo dificultades para recuperar mi energía después de una jornada laboral.",
-
-        // Dimensión 4: Actividades enriquecedoras
-        "Dedico tiempo a actividades personales que disfruto y que me hacen sentir bien.",
-        "Realizo actividades que me permiten aprender, desarrollar habilidades o descubrir intereses.",
-        "Busco espacios para convivir con familiares, amistades o personas importantes para mí.",
-        "Practico actividades recreativas, deportivas o culturales durante mi tiempo libre.",
-        "Procuro realizar actividades que contribuyen a mi crecimiento y bienestar personal."
-    ];
-
-    // Escala de respuesta del cuestionario profundo:
-    // 0 = Nunca, 1 = Rara vez, 2 = A veces,
-    // 3 = Frecuentemente, 4 = Siempre.
-
-    const dimensiones = [
-        {
-            nombre: "Desconexión mental",
-            inicio: 0,
-            fin: 5,
-            descripcion: "Capacidad para dejar de pensar en las responsabilidades y preocupaciones laborales durante el tiempo libre."
-        },
-        {
-            nombre: "Control del tiempo libre",
-            inicio: 5,
-            fin: 10,
-            descripcion: "Percepción de autonomía para decidir cómo utilizar el tiempo fuera de la jornada laboral."
-        },
-        {
-            nombre: "Relajación",
-            inicio: 10,
-            fin: 15,
-            descripcion: "Posibilidad de disminuir la tensión y alcanzar estados de tranquilidad después del trabajo."
-        },
-        {
-            nombre: "Actividades enriquecedoras",
-            inicio: 15,
-            fin: 20,
-            descripcion: "Participación en actividades personales que favorecen el desarrollo, la satisfacción y el bienestar."
-        }
-    ];
-
-    // Preguntas favorables: una respuesta frecuente
-    // representa una condición positiva. Se invierte
-    // su puntuación para mantener el mismo criterio:
-    // mayor puntuación = mayor dificultad percibida.
-    const preguntasProfundasInversas = [
-        5, 6, 7, 8, 9,
-        15, 16, 17, 18, 19
-    ];
-
-    let respuestasProfundas = [];
-    let preguntaProfundaActual = 0;
-
-    // --------------------------------------------------
-    // 4. FUNCIONES GENERALES
-    // --------------------------------------------------
-
-    function mostrarElemento(elemento, mostrar) {
-        if (elemento) {
-            elemento.hidden = !mostrar;
-        }
-    }
-
-    function desplazarA(elemento) {
-        if (elemento) {
-            elemento.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
-        }
-    }
-
-    function calcularPuntuacion(respuesta, indice, preguntasInversas) {
-        return preguntasInversas.includes(indice)
-            ? 4 - respuesta
-            : respuesta;
-    }
-
-    function clasificarResultado(puntuacion, limiteFavorable, limiteIntermedio) {
-        if (puntuacion <= limiteFavorable) {
-            return "favorable";
-        }
-
-        if (puntuacion <= limiteIntermedio) {
-            return "fortalecer";
-        }
-
-        return "atencion";
-    }
-
-// --------------------------------------------------
-// 5. INICIO Y NAVEGACIÓN DEL CUESTIONARIO RÁPIDO
-// --------------------------------------------------
-
-function iniciarCuestionarioRapido() {
-    respuestasRapidas = [];
-    preguntaRapidaActual = 0;
-
-    mostrarElemento(elementos.inicioRapido, false);
-    mostrarElemento(elementos.contenidoRapido, true);
-    mostrarElemento(elementos.resultadoRapido, false);
-
-    mostrarPreguntaRapida();
-    desplazarA(elementos.contenidoRapido);
+    --sombra: 0 12px 35px rgba(7, 27, 20, 0.10);
+    --radio: 18px;
 }
 
-// --------------------------------------------------
-// 6. MOSTRAR PREGUNTA RÁPIDA
-// --------------------------------------------------
+/* 2. REINICIO GENERAL */
 
-function mostrarPreguntaRapida() {
-    const indice = preguntaRapidaActual;
-    const total = preguntasRapidas.length;
-
-    if (!elementos.preguntaRapida || !elementos.opcionesRapidas) {
-        return;
-    }
-
-    elementos.preguntaRapida.textContent = preguntasRapidas[indice];
-
-    elementos.opcionesRapidas.innerHTML = "";
-
-    opcionesRespuesta.forEach((opcion, valor) => {
-        const boton = document.createElement("button");
-
-        boton.type = "button";
-        boton.className = "opcion-respuesta";
-        boton.textContent = opcion;
-
-        if (respuestasRapidas[indice] === valor) {
-            boton.classList.add("seleccionada");
-            boton.setAttribute("aria-pressed", "true");
-        } else {
-            boton.setAttribute("aria-pressed", "false");
-        }
-
-        boton.addEventListener("click", () => {
-            respuestasRapidas[indice] = valor;
-
-            mostrarPreguntaRapida();
-
-            const siguiente = obtener("siguiente-rapido");
-            if (siguiente) {
-                siguiente.disabled = false;
-            }
-        });
-
-        elementos.opcionesRapidas.appendChild(boton);
-    });
-
-    if (elementos.numeroPregunta) {
-        elementos.numeroPregunta.textContent =
-            `Pregunta ${indice + 1} de ${total}`;
-    }
-
-    const porcentaje = Math.round((indice / total) * 100);
-
-    if (elementos.porcentajeRapido) {
-        elementos.porcentajeRapido.textContent = `${porcentaje}%`;
-    }
-
-    if (elementos.rellenoRapido) {
-        elementos.rellenoRapido.style.width = `${porcentaje}%`;
-    }
-
-    const anterior = obtener("anterior-rapido");
-    const siguiente = obtener("siguiente-rapido");
-
-    if (anterior) {
-        anterior.disabled = indice === 0;
-    }
-
-    if (siguiente) {
-        siguiente.disabled = respuestasRapidas[indice] === undefined;
-        siguiente.textContent =
-            indice === total - 1 ? "Ver resultados" : "Siguiente";
-    }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-// --------------------------------------------------
-// 7. AVANZAR Y RETROCEDER
-// --------------------------------------------------
-
-function avanzarPreguntaRapida() {
-    if (respuestasRapidas[preguntaRapidaActual] === undefined) {
-        return;
-    }
-
-    if (preguntaRapidaActual < preguntasRapidas.length - 1) {
-        preguntaRapidaActual++;
-        mostrarPreguntaRapida();
-    } else {
-        calcularResultadoRapido();
-    }
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
-function retrocederPreguntaRapida() {
-    if (preguntaRapidaActual > 0) {
-        preguntaRapidaActual--;
-        mostrarPreguntaRapida();
-    }
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--blanco-suave);
+    color: var(--texto);
+    line-height: 1.7;
+    overflow-x: hidden;
 }
 
-// --------------------------------------------------
-// 8. CALCULAR RESULTADO DEL CUESTIONARIO RÁPIDO
-// --------------------------------------------------
-
-function calcularResultadoRapido() {
-    const puntuacion = respuestasRapidas.reduce(
-        (total, respuesta, indice) => {
-            return total + calcularPuntuacion(
-                respuesta,
-                indice,
-                preguntasRapidasInversas
-            );
-        },
-        0
-    );
-
-    const clasificacion = clasificarResultado(puntuacion, 7, 15);
-
-    const interpretaciones = {
-        favorable: {
-            titulo: "Recursos favorables",
-            texto: "Tus respuestas sugieren que, en general, cuentas con recursos para separar tus responsabilidades laborales de tu vida personal. Parece que puedes disponer de momentos de descanso y realizar actividades fuera del trabajo. Es importante mantener estos hábitos y continuar protegiendo tus espacios personales."
-        },
-
-        fortalecer: {
-            titulo: "Aspectos por fortalecer",
-            texto: "Tus respuestas muestran algunas dificultades para desconectarte de las responsabilidades laborales. Es posible que ciertos pensamientos, pendientes o preocupaciones continúen presentes durante tu tiempo libre. Identificar estos momentos y establecer límites puede ayudarte a favorecer tu recuperación."
-        },
-
-        atencion: {
-            titulo: "Mayor dificultad percibida",
-            texto: "Tus respuestas reflejan dificultades importantes para separar las preocupaciones laborales de tu vida personal. Esto puede interferir con tus espacios de descanso, convivencia y actividades personales. Conviene prestar atención a estos patrones y considerar estrategias de recuperación y apoyo cuando sea necesario."
-        }
-    };
-
-    const recomendaciones = {
-        favorable: [
-            "Conserva horarios definidos para tus actividades laborales y personales.",
-            "Continúa realizando actividades recreativas que favorezcan tu bienestar.",
-            "Protege tus momentos de descanso y evita interrupciones laborales innecesarias.",
-            "Mantén espacios de convivencia y actividades que disfrutes."
-        ],
-
-        fortalecer: [
-            "Establece un horario para finalizar tus actividades laborales.",
-            "Evita revisar mensajes y correos de trabajo durante tus momentos de descanso, cuando sea posible.",
-            "Realiza actividades que te permitan cambiar el foco de atención.",
-            "Identifica las preocupaciones laborales que aparecen con mayor frecuencia.",
-            "Procura mantener una rutina de sueño y descanso."
-        ],
-
-        atencion: [
-            "Establece límites claros entre tus responsabilidades laborales y personales.",
-            "Identifica qué situaciones dificultan tu desconexión después de la jornada.",
-            "Incorpora pausas, actividades recreativas y momentos de relajación.",
-            "Busca apoyo en personas de confianza cuando las preocupaciones sean persistentes.",
-            "Si el malestar interfiere con tu vida cotidiana, considera acudir con un profesional de la salud mental."
-        ]
-    };
-
-    const resultado = interpretaciones[clasificacion];
-
-    if (elementos.interpretacionRapida) {
-        elementos.interpretacionRapida.innerHTML = `
-            <h3>${resultado.titulo}</h3>
-            <p>${resultado.texto}</p>
-            <p><strong>Puntuación obtenida:</strong> ${puntuacion} de 32</p>
-        `;
-    }
-
-    if (elementos.recomendacionesRapidas) {
-        elementos.recomendacionesRapidas.innerHTML = `
-            <h3>Recomendaciones orientativas</h3>
-            <ul>
-                ${recomendaciones[clasificacion]
-                    .map(item => `<li>${item}</li>`)
-                    .join("")}
-            </ul>
-        `;
-    }
-
-    mostrarElemento(elementos.contenidoRapido, false);
-    mostrarElemento(elementos.resultadoRapido, true);
-
-    if (elementos.porcentajeRapido) {
-        elementos.porcentajeRapido.textContent = "100%";
-    }
-
-    if (elementos.rellenoRapido) {
-        elementos.rellenoRapido.style.width = "100%";
-    }
-
-    desplazarA(elementos.resultadoRapido);
+img {
+    max-width: 100%;
+    height: auto;
 }
 
-// --------------------------------------------------
-// 9. REINICIAR CUESTIONARIO RÁPIDO
-// --------------------------------------------------
-
-function reiniciarCuestionarioRapido() {
-    respuestasRapidas = [];
-    preguntaRapidaActual = 0;
-
-    mostrarElemento(elementos.resultadoRapido, false);
-    mostrarElemento(elementos.contenidoRapido, false);
-    mostrarElemento(elementos.inicioRapido, true);
-
-    const siguiente = obtener("siguiente-rapido");
-
-    if (siguiente) {
-        siguiente.disabled = true;
-        siguiente.textContent = "Siguiente";
-    }
-
-    if (elementos.porcentajeRapido) {
-        elementos.porcentajeRapido.textContent = "0%";
-    }
-
-    if (elementos.rellenoRapido) {
-        elementos.rellenoRapido.style.width = "0%";
-    }
-
-    desplazarA(elementos.inicioRapido);
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
-// --------------------------------------------------
-// 10. CONECTAR BOTONES DEL CUESTIONARIO RÁPIDO
-// --------------------------------------------------
-
-const botonComenzarRapido = obtener("comenzar-rapido");
-const botonAnteriorRapido = obtener("anterior-rapido");
-const botonSiguienteRapido = obtener("siguiente-rapido");
-const botonReiniciarRapido = obtener("reiniciar-rapido");
-
-if (botonComenzarRapido) {
-    botonComenzarRapido.addEventListener(
-        "click",
-        iniciarCuestionarioRapido
-    );
+button {
+    font: inherit;
+    cursor: pointer;
 }
 
-if (botonAnteriorRapido) {
-    botonAnteriorRapido.addEventListener(
-        "click",
-        retrocederPreguntaRapida
-    );
+/* 3. ENCABEZADO Y NAVEGACIÓN */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 3px 18px rgba(0, 0, 0, 0.07);
+    backdrop-filter: blur(12px);
 }
 
-if (botonSiguienteRapido) {
-    botonSiguienteRapido.addEventListener(
-        "click",
-        avanzarPreguntaRapida
-    );
+.barra-superior {
+    width: min(1200px, 92%);
+    min-height: 82px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
 }
 
-if (botonReiniciarRapido) {
-    botonReiniciarRapido.addEventListener(
-        "click",
-        reiniciarCuestionarioRapido
-    );
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--verde-oscuro);
+    font-weight: 800;
+    font-size: 1.15rem;
 }
 
-// --------------------------------------------------
-// 11. INICIAR CUESTIONARIO PROFUNDO
-// --------------------------------------------------
-
-function iniciarCuestionarioProfundo() {
-    respuestasProfundas = [];
-    preguntaProfundaActual = 0;
-
-    mostrarElemento(elementos.inicioProfundo, false);
-    mostrarElemento(elementos.contenidoProfundo, true);
-    mostrarElemento(elementos.resultadoProfundo, false);
-
-    mostrarPreguntaProfunda();
-    desplazarA(elementos.contenidoProfundo);
+.logo img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
 }
 
-// --------------------------------------------------
-// 12. MOSTRAR PREGUNTA PROFUNDA
-// --------------------------------------------------
-
-function mostrarPreguntaProfunda() {
-    const indice = preguntaProfundaActual;
-    const total = preguntasProfundas.length;
-
-    if (!elementos.preguntaProfunda || !elementos.opcionesProfundas) {
-        return;
-    }
-
-    elementos.preguntaProfunda.textContent = preguntasProfundas[indice];
-    elementos.opcionesProfundas.innerHTML = "";
-
-    opcionesRespuesta.forEach((opcion, valor) => {
-        const boton = document.createElement("button");
-
-        boton.type = "button";
-        boton.className = "opcion-respuesta";
-        boton.textContent = opcion;
-
-        if (respuestasProfundas[indice] === valor) {
-            boton.classList.add("seleccionada");
-            boton.setAttribute("aria-pressed", "true");
-        } else {
-            boton.setAttribute("aria-pressed", "false");
-        }
-
-        boton.addEventListener("click", () => {
-            respuestasProfundas[indice] = valor;
-            mostrarPreguntaProfunda();
-
-            const siguiente = obtener("siguiente-profundo");
-
-            if (siguiente) {
-                siguiente.disabled = false;
-            }
-        });
-
-        elementos.opcionesProfundas.appendChild(boton);
-    });
-
-    if (elementos.numeroPreguntaProfunda) {
-        elementos.numeroPreguntaProfunda.textContent =
-            `Pregunta ${indice + 1} de ${total}`;
-    }
-
-    const porcentaje = Math.round((indice / total) * 100);
-
-    if (elementos.porcentajeProfundo) {
-        elementos.porcentajeProfundo.textContent = `${porcentaje}%`;
-    }
-
-    if (elementos.rellenoProfundo) {
-        elementos.rellenoProfundo.style.width = `${porcentaje}%`;
-    }
-
-    const anterior = obtener("anterior-profundo");
-    const siguiente = obtener("siguiente-profundo");
-
-    if (anterior) {
-        anterior.disabled = indice === 0;
-    }
-
-    if (siguiente) {
-        siguiente.disabled = respuestasProfundas[indice] === undefined;
-        siguiente.textContent =
-            indice === total - 1 ? "Ver resultados" : "Siguiente";
-    }
+.enlaces {
+    display: flex;
+    align-items: center;
+    gap: 25px;
 }
 
-// --------------------------------------------------
-// 13. NAVEGACIÓN DEL CUESTIONARIO PROFUNDO
-// --------------------------------------------------
-
-function avanzarPreguntaProfunda() {
-    if (respuestasProfundas[preguntaProfundaActual] === undefined) {
-        return;
-    }
-
-    if (preguntaProfundaActual < preguntasProfundas.length - 1) {
-        preguntaProfundaActual++;
-        mostrarPreguntaProfunda();
-    } else {
-        calcularResultadoProfundo();
-    }
+.enlaces a {
+    color: var(--verde-oscuro);
+    font-weight: 600;
+    font-size: 0.94rem;
+    transition: color 0.3s ease;
 }
 
-function retrocederPreguntaProfunda() {
-    if (preguntaProfundaActual > 0) {
-        preguntaProfundaActual--;
-        mostrarPreguntaProfunda();
-    }
+.enlaces a:hover {
+    color: var(--verde-medio);
 }
 
-// --------------------------------------------------
-// 14. CALCULAR RESULTADOS POR DIMENSIÓN
-// --------------------------------------------------
-
-function calcularResultadoProfundo() {
-    const puntuaciones = dimensiones.map(dimension => {
-        let puntuacion = 0;
-
-        for (let i = dimension.inicio; i < dimension.fin; i++) {
-            puntuacion += calcularPuntuacion(
-                respuestasProfundas[i],
-                i,
-                preguntasProfundasInversas
-            );
-        }
-
-        return {
-            nombre: dimension.nombre,
-            descripcion: dimension.descripcion,
-            puntuacion,
-            clasificacion: clasificarResultado(puntuacion, 6, 13)
-        };
-    });
-
-    const puntuacionTotal = puntuaciones.reduce(
-        (total, dimension) => total + dimension.puntuacion,
-        0
-    );
-
-    const clasificacionTotal = clasificarResultado(
-        puntuacionTotal,
-        26,
-        53
-    );
-
-    mostrarResultadosDimensiones(puntuaciones);
-
-    const textosGenerales = {
-        favorable: "Tus respuestas sugieren que cuentas con recursos favorables para recuperarte después de tu jornada laboral. Es importante conservar tus hábitos de descanso, autonomía y actividades personales.",
-
-        fortalecer: "Tus respuestas muestran aspectos que pueden fortalecerse en tu proceso de recuperación. Conviene identificar qué dimensiones requieren mayor atención y desarrollar estrategias que favorezcan tu bienestar fuera del trabajo.",
-
-        atencion: "Tus respuestas reflejan dificultades importantes en tu recuperación después del trabajo. Es recomendable prestar atención a tus hábitos, límites personales y condiciones laborales, así como considerar apoyo profesional si estas dificultades afectan tu vida cotidiana."
-    };
-
-    if (elementos.interpretacionProfunda) {
-        elementos.interpretacionProfunda.innerHTML = `
-            <h3>Interpretación general</h3>
-            <p>${textosGenerales[clasificacionTotal]}</p>
-            <p><strong>Puntuación total:</strong> ${puntuacionTotal} de 80</p>
-        `;
-    }
-
-    generarRecomendacionesProfundas(puntuaciones);
-
-    mostrarElemento(elementos.contenidoProfundo, false);
-    mostrarElemento(elementos.resultadoProfundo, true);
-
-    if (elementos.porcentajeProfundo) {
-        elementos.porcentajeProfundo.textContent = "100%";
-    }
-
-    if (elementos.rellenoProfundo) {
-        elementos.rellenoProfundo.style.width = "100%";
-    }
-
-    crearGraficaDimensiones(puntuaciones);
-
-    desplazarA(elementos.resultadoProfundo);
+.menu-toggle {
+    display: none;
+    border: none;
+    background: var(--verde-oscuro);
+    color: white;
+    padding: 9px 13px;
+    border-radius: 8px;
 }
 
-// --------------------------------------------------
-// 15. MOSTRAR RESULTADOS DE LAS CUATRO DIMENSIONES
-// --------------------------------------------------
+/* 4. CONTENEDOR GENERAL */
 
-function mostrarResultadosDimensiones(puntuaciones) {
-    if (!elementos.resultadosDimensiones) {
-        return;
-    }
-
-    elementos.resultadosDimensiones.innerHTML = "";
-
-    puntuaciones.forEach(dimension => {
-        const tarjeta = document.createElement("article");
-
-        tarjeta.className = `tarjeta-dimension ${dimension.clasificacion}`;
-
-        let estado = "";
-
-        if (dimension.clasificacion === "favorable") {
-            estado = "Recursos favorables";
-        } else if (dimension.clasificacion === "fortalecer") {
-            estado = "Aspectos por fortalecer";
-        } else {
-            estado = "Mayor dificultad percibida";
-        }
-
-        tarjeta.innerHTML = `
-            <h3>${dimension.nombre}</h3>
-            <p>${dimension.descripcion}</p>
-            <p><strong>Resultado:</strong> ${dimension.puntuacion} de 20</p>
-            <p><strong>Interpretación:</strong> ${estado}</p>
-        `;
-
-        elementos.resultadosDimensiones.appendChild(tarjeta);
-    });
+section {
+    position: relative;
+    padding: 85px 0;
 }
 
-// --------------------------------------------------
-// 16. RECOMENDACIONES POR DIMENSIÓN
-// --------------------------------------------------
-
-function generarRecomendacionesProfundas(puntuaciones) {
-    if (!elementos.recomendacionesProfundas) {
-        return;
-    }
-
-    const recomendaciones = {
-        "Desconexión mental": [
-            "Establece un ritual para cerrar tu jornada laboral.",
-            "Evita trasladar pendientes laborales a tus espacios personales.",
-            "Realiza actividades que dirijan tu atención hacia el presente."
-        ],
-
-        "Control del tiempo libre": [
-            "Define horarios de disponibilidad y de descanso.",
-            "Organiza tu tiempo libre de acuerdo con tus intereses.",
-            "Establece límites razonables ante las solicitudes laborales fuera de horario."
-        ],
-
-        "Relajación": [
-            "Incorpora ejercicios de respiración y relajación.",
-            "Busca momentos de tranquilidad sin exigencias de productividad.",
-            "Mantén hábitos de sueño y descanso adecuados."
-        ],
-
-        "Actividades enriquecedoras": [
-            "Dedica tiempo a pasatiempos que disfrutes.",
-            "Retoma actividades recreativas, deportivas o culturales.",
-            "Fortalece tus vínculos personales y espacios de convivencia."
-        ]
-    };
-
-    let contenido = "<h3>Recomendaciones por dimensión</h3>";
-
-    puntuaciones.forEach(dimension => {
-        contenido += `<h4>${dimension.nombre}</h4>`;
-
-        if (dimension.clasificacion === "favorable") {
-            contenido += "<p>Continúa fortaleciendo los hábitos positivos que ya forman parte de tu vida cotidiana.</p>";
-        } else {
-            contenido += "<ul>";
-
-            recomendaciones[dimension.nombre].forEach(item => {
-                contenido += `<li>${item}</li>`;
-            });
-
-            contenido += "</ul>";
-        }
-    });
-
-    elementos.recomendacionesProfundas.innerHTML = contenido;
+.contenedor {
+    width: min(1150px, 90%);
+    margin: auto;
 }
 
-// --------------------------------------------------
-// 17. GRÁFICA DE LAS CUATRO DIMENSIONES
-// --------------------------------------------------
+/* 5. PORTADA PRINCIPAL */
 
-let graficaDimensiones = null;
-
-function crearGraficaDimensiones(puntuaciones) {
-    const canvas = elementos.graficaDimensiones;
-
-    if (!canvas || typeof Chart === "undefined") {
-        return;
-    }
-
-    if (graficaDimensiones) {
-        graficaDimensiones.destroy();
-        graficaDimensiones = null;
-    }
-
-    graficaDimensiones = new Chart(canvas, {
-        type: "bar",
-
-        data: {
-            labels: puntuaciones.map(d => d.nombre),
-
-            datasets: [{
-                label: "Puntuación obtenida",
-                data: puntuaciones.map(d => d.puntuacion),
-                backgroundColor: [
-                    "#173F35",
-                    "#397466",
-                    "#A8B9A1",
-                    "#6D927F"
-                ],
-                borderColor: [
-                    "#173F35",
-                    "#397466",
-                    "#A8B9A1",
-                    "#6D927F"
-                ],
-                borderWidth: 1,
-                borderRadius: 8
-            }]
-        },
-
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    max: 20,
-                    ticks: {
-                        stepSize: 5
-                    },
-                    title: {
-                        display: true,
-                        text: "Puntuación"
-                    }
-                }
-            },
-
-            plugins: {
-                legend: {
-                    display: false
-                },
-                tooltip: {
-                    callbacks: {
-                        label: context =>
-                            `${context.parsed.y} de 20 puntos`
-                    }
-                }
-            }
-        }
-    });
-}
-
-// --------------------------------------------------
-// 18. REINICIAR CUESTIONARIO PROFUNDO
-// --------------------------------------------------
-
-function reiniciarCuestionarioProfundo() {
-    respuestasProfundas = [];
-    preguntaProfundaActual = 0;
-
-    if (graficaDimensiones) {
-        graficaDimensiones.destroy();
-        graficaDimensiones = null;
-    }
-
-    mostrarElemento(elementos.resultadoProfundo, false);
-    mostrarElemento(elementos.contenidoProfundo, false);
-    mostrarElemento(elementos.inicioProfundo, true);
-
-    const siguiente = obtener("siguiente-profundo");
-
-    if (siguiente) {
-        siguiente.disabled = true;
-        siguiente.textContent = "Siguiente";
-    }
-
-    if (elementos.porcentajeProfundo) {
-        elementos.porcentajeProfundo.textContent = "0%";
-    }
-
-    if (elementos.rellenoProfundo) {
-        elementos.rellenoProfundo.style.width = "0%";
-    }
-
-    desplazarA(elementos.inicioProfundo);
-}
-
-// --------------------------------------------------
-// 19. CONECTAR BOTONES DEL CUESTIONARIO PROFUNDO
-// --------------------------------------------------
-
-const botonComenzarProfundo = obtener("comenzar-profundo");
-const botonAnteriorProfundo = obtener("anterior-profundo");
-const botonSiguienteProfundo = obtener("siguiente-profundo");
-const botonReiniciarProfundo = obtener("reiniciar-profundo");
-
-if (botonComenzarProfundo) {
-    botonComenzarProfundo.addEventListener(
-        "click",
-        iniciarCuestionarioProfundo
-    );
-}
-
-if (botonAnteriorProfundo) {
-    botonAnteriorProfundo.addEventListener(
-        "click",
-        retrocederPreguntaProfunda
-    );
-}
-
-if (botonSiguienteProfundo) {
-    botonSiguienteProfundo.addEventListener(
-        "click",
-        avanzarPreguntaProfunda
-    );
-}
-
-if (botonReiniciarProfundo) {
-    botonReiniciarProfundo.addEventListener(
-        "click",
-        reiniciarCuestionarioProfundo
-    );
-}
-
-// --------------------------------------------------
-// 20. MENÚ DE NAVEGACIÓN PARA CELULARES
-// --------------------------------------------------
-
-const botonMenu = document.querySelector(".menu-toggle");
-const enlacesMenu = document.querySelector(".enlaces");
-
-if (botonMenu && enlacesMenu) {
-    botonMenu.addEventListener("click", () => {
-        const abierto = enlacesMenu.classList.toggle("abierto");
-
-        botonMenu.setAttribute("aria-expanded", String(abierto));
-        botonMenu.setAttribute(
-            "aria-label",
-            abierto ? "Cerrar menú" : "Abrir menú"
+#inicio,
+.hero {
+    position: relative;
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            125deg,
+            rgba(7, 27, 20, 0.96),
+            rgba(23, 63, 53, 0.94),
+            rgba(57, 116, 102, 0.88)
         );
-    });
-
-    enlacesMenu.querySelectorAll("a").forEach(enlace => {
-        enlace.addEventListener("click", () => {
-            enlacesMenu.classList.remove("abierto");
-            botonMenu.setAttribute("aria-expanded", "false");
-            botonMenu.setAttribute("aria-label", "Abrir menú");
-        });
-    });
+    color: white;
+    text-align: center;
+    padding: 90px 20px 130px;
 }
 
-// --------------------------------------------------
-// 21. CURSOR DECORATIVO DEL FANTASMA
-// --------------------------------------------------
-
-const cursorFantasma = document.querySelector(".ghost-cursor");
-
-if (
-    cursorFantasma &&
-    window.matchMedia("(pointer: fine)").matches
-) {
-    document.addEventListener("mousemove", evento => {
-        cursorFantasma.style.left = `${evento.clientX}px`;
-        cursorFantasma.style.top = `${evento.clientY}px`;
-    });
+.hero-contenido {
+    position: relative;
+    z-index: 3;
+    width: min(850px, 95%);
+    margin: auto;
 }
 
-// --------------------------------------------------
-// FIN DEL JAVASCRIPT
-// EL FANTASMA DEL TRABAJO
-// --------------------------------------------------
+.hero h1,
+#inicio h1 {
+    font-size: clamp(2.3rem, 5vw, 4.5rem);
+    line-height: 1.15;
+    margin-bottom: 25px;
+    font-weight: 800;
+}
 
-});
+.hero p,
+#inicio p {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    max-width: 750px;
+    margin: 0 auto 25px;
+}
+
+.hero img {
+    width: 190px;
+    margin: 0 auto 25px;
+    display: block;
+    object-fit: contain;
+}
+
+/* 6. BOTONES */
+
+.boton,
+button.boton {
+    display: inline-block;
+    border: none;
+    border-radius: 50px;
+    padding: 13px 27px;
+    background: var(--verde-azulado);
+    color: white;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.boton:hover {
+    background: var(--verde-oscuro);
+    transform: translateY(-3px);
+    box-shadow: var(--sombra);
+}
+
+.boton-claro {
+    background: white;
+    color: var(--verde-oscuro);
+}
+
+.boton-claro:hover {
+    background: var(--salvia-claro);
+}
+
+/* 7. TÍTULOS DE SECCIÓN */
+
+.titulo-seccion {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.titulo-seccion h2 {
+    color: var(--verde-oscuro);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.titulo-seccion p {
+    max-width: 760px;
+    margin: auto;
+    color: var(--texto-suave);
+}
+
+/* 8. TARJETAS GENERALES */
+
+.tarjeta,
+.tarjeta-proyecto,
+.tarjeta-bienestar,
+.tarjeta-valor {
+    background: white;
+    padding: 28px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    border: 1px solid rgba(23, 63, 53, 0.08);
+}
+
+.tarjeta h3,
+.tarjeta-proyecto h3,
+.tarjeta-bienestar h3,
+.tarjeta-valor h3 {
+    color: var(--verde-oscuro);
+    margin-bottom: 12px;
+}
+
+.tarjetas,
+.grid-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* 9. IDENTIDAD DEL PROYECTO */
+
+#proyecto {
+    background: var(--blanco-suave);
+}
+
+#proyecto h2,
+#proyecto h3 {
+    color: var(--verde-oscuro);
+}
+
+#proyecto p {
+    margin-bottom: 14px;
+}
+
+/* 10. MISIÓN Y VISIÓN */
+
+.mision-vision {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.mision,
+.vision {
+    background: white;
+    padding: 30px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    border-left: 5px solid var(--verde-azulado);
+}
+
+/* 11. FILOSOFÍA Y VALORES */
+
+.valores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.valor {
+    background: var(--salvia-claro);
+    padding: 22px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.valor h3 {
+    color: var(--verde-oscuro);
+    margin-bottom: 8px;
+}
+
+/* 12. BIENESTAR */
+
+#bienestar {
+    background: white;
+}
+
+#bienestar h2,
+#bienestar h3 {
+    color: var(--verde-oscuro);
+}
+
+/* 13. ANIMACIÓN SUAVE */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tarjeta,
+.tarjeta-proyecto,
+.tarjeta-bienestar,
+.tarjeta-valor {
+    animation: aparecer 0.6s ease both;
+}
+
+/* =====================================================
+   FIN DE LA PARTE 1
+   NO CIERRES EL ARCHIVO
+   ===================================================== */
+/* =====================================================
+   EL FANTASMA DEL TRABAJO
+   HOJA DE ESTILOS OFICIAL - PARTE 2
+   ===================================================== */
+
+/* 14. CUESTIONARIOS */
+
+#explorar {
+    background: var(--salvia-claro);
+}
+
+.panel-cuestionario,
+.cuestionario,
+.bloque-cuestionario {
+    background: white;
+    padding: 35px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    margin: 25px auto;
+    max-width: 950px;
+}
+
+#inicio-rapido,
+#inicio-profundo {
+    text-align: center;
+}
+
+#pregunta-rapida,
+#pregunta-profunda {
+    color: var(--verde-oscuro);
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 25px 0;
+}
+
+#opciones-rapidas,
+#opciones-profundas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.opcion-respuesta {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid #DCE5DC;
+    border-radius: 12px;
+    background: white;
+    color: var(--verde-oscuro);
+    text-align: left;
+    transition: all 0.25s ease;
+}
+
+.opcion-respuesta:hover {
+    border-color: var(--verde-azulado);
+    background: var(--salvia-claro);
+}
+
+.opcion-respuesta.seleccionada {
+    background: var(--verde-oscuro);
+    border-color: var(--verde-oscuro);
+    color: white;
+}
+
+/* 15. PROGRESO */
+
+.barra-progreso {
+    width: 100%;
+    height: 12px;
+    background: #E4EAE4;
+    border-radius: 30px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.relleno-progreso,
+#relleno-progreso,
+#relleno-progreso-profundo {
+    height: 100%;
+    width: 0;
+    background: var(--verde-azulado);
+    border-radius: inherit;
+    transition: width 0.35s ease;
+}
+
+/* 16. BOTONES DE NAVEGACIÓN */
+
+.navegacion-cuestionario,
+.botones-cuestionario {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 17. RESULTADOS */
+
+#resultado-rapido,
+#resultado-profundo {
+    background: white;
+    padding: 35px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    margin: 25px auto;
+    max-width: 1000px;
+}
+
+#interpretacion-rapida,
+#interpretacion-profunda,
+#recomendaciones-rapidas,
+#recomendaciones-profundas {
+    margin: 20px 0;
+    padding: 25px;
+    background: var(--blanco-suave);
+    border-radius: 14px;
+}
+
+#resultado-rapido h3,
+#resultado-profundo h3 {
+    color: var(--verde-oscuro);
+    margin-bottom: 12px;
+}
+
+#resultado-rapido li,
+#resultado-profundo li {
+    margin: 8px 0 8px 22px;
+}
+
+/* 18. DIMENSIONES */
+
+#resultados-dimensiones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.tarjeta-dimension {
+    padding: 23px;
+    background: white;
+    border-radius: 15px;
+    border-left: 5px solid var(--verde-azulado);
+    box-shadow: var(--sombra);
+}
+
+.tarjeta-dimension h3 {
+    color: var(--verde-oscuro);
+    margin-bottom: 10px;
+}
+
+.tarjeta-dimension.favorable {
+    border-left-color: #6D927F;
+}
+
+.tarjeta-dimension.fortalecer {
+    border-left-color: #A8B9A1;
+}
+
+.tarjeta-dimension.atencion {
+    border-left-color: #B47C68;
+}
+
+/* 19. GRÁFICA */
+
+.contenedor-grafica,
+.grafica-contenedor {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    margin: 30px auto;
+    padding: 15px;
+    background: white;
+    border-radius: 15px;
+}
+
+/* 20. RECURSOS */
+
+#recursos {
+    background: var(--blanco-suave);
+}
+
+#recursos h2,
+#recursos h3 {
+    color: var(--verde-oscuro);
+}
+
+.recurso,
+.tarjeta-recurso,
+.documento,
+.capsula {
+    background: white;
+    padding: 25px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    margin-bottom: 20px;
+}
+
+.recurso a,
+.documento a {
+    color: var(--verde-azulado);
+    font-weight: 700;
+}
+
+/* 21. VIDEOS */
+
+video,
+iframe {
+    max-width: 100%;
+    border-radius: 14px;
+}
+
+.contenedor-video {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 15px;
+    background: var(--verde-profundo);
+}
+
+/* 22. PIE DE PÁGINA */
+
+footer {
+    background: var(--verde-profundo);
+    color: white;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+footer p {
+    margin: 8px 0;
+}
+
+footer a {
+    color: var(--verde-salvia);
+}
+
+/* 23. CURSOR DECORATIVO */
+
+.ghost-cursor {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: rgba(168, 185, 161, 0.25);
+    transform: translate(-50%, -50%);
+}
+
+/* 24. ONDAS DECORATIVAS */
+
+.onda,
+.ondas {
+    position: absolute;
+    width: 100%;
+    pointer-events: none;
+}
+
+.onda img,
+.ondas img {
+    width: 100%;
+    display: block;
+}
+
+/* 25. ELEMENTOS OCULTOS */
+
+[hidden] {
+    display: none !important;
+}
+
+/* 26. TABLET */
+
+@media (max-width: 900px) {
+    .tarjetas,
+    .grid-tarjetas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .valores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .barra-superior {
+        width: 94%;
+    }
+
+    .enlaces {
+        gap: 14px;
+    }
+}
+
+/* 27. CELULARES */
+
+@media (max-width: 650px) {
+    html {
+        scroll-padding-top: 70px;
+    }
+
+    section {
+        padding: 60px 0;
+    }
+
+    .barra-superior {
+        min-height: 70px;
+        flex-wrap: wrap;
+    }
+
+    .logo img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .enlaces {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px;
+        background: white;
+        border-radius: 12px;
+    }
+
+    .enlaces.abierto {
+        display: flex;
+    }
+
+    .hero,
+    #inicio {
+        min-height: 540px;
+        padding: 70px 18px 100px;
+    }
+
+    .hero h1,
+    #inicio h1 {
+        font-size: 2.25rem;
+    }
+
+    .tarjetas,
+    .grid-tarjetas,
+    .mision-vision,
+    .valores,
+    #resultados-dimensiones {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-cuestionario,
+    .cuestionario,
+    .bloque-cuestionario,
+    #resultado-rapido,
+    #resultado-profundo {
+        padding: 22px;
+    }
+
+    .navegacion-cuestionario,
+    .botones-cuestionario {
+        flex-direction: column;
+    }
+
+    .contenedor-grafica,
+    .grafica-contenedor {
+        height: 300px;
+    }
+
+    .ghost-cursor {
+        display: none;
+    }
+}
+
+/* 28. ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =====================================================
+   FIN DEL CSS
+   EL FANTASMA DEL TRABAJO
+   ===================================================== */
