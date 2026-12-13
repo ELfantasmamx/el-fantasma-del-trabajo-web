@@ -934,3 +934,42 @@ if (
 // --------------------------------------------------
 
 });
+
+/* ==========================================
+   ANIMACIONES AL DESPLAZARSE POR LA PÁGINA
+   ========================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+  const elementosAnimados = document.querySelectorAll(
+    ".seccion, .bloque-institucional, .identidad-proyecto, " +
+    ".objetivo-institucional, .mision-vision-institucional, " +
+    ".seccion-filosofia, .seccion-valores, .cultura-institucional, " +
+    ".tarjeta, .recurso-card, .capsula-card, " +
+    ".investigacion-card, .mito-card"
+  );
+
+  elementosAnimados.forEach(elemento => {
+    elemento.classList.add("revelar");
+  });
+
+  if ("IntersectionObserver" in window) {
+    const observador = new IntersectionObserver((entradas, observer) => {
+      entradas.forEach(entrada => {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add("visible");
+          observer.unobserve(entrada.target);
+        }
+      });
+    }, {
+      threshold: 0.12
+    });
+
+    elementosAnimados.forEach(elemento => {
+      observador.observe(elemento);
+    });
+  } else {
+    elementosAnimados.forEach(elemento => {
+      elemento.classList.add("visible");
+    });
+  }
+});
