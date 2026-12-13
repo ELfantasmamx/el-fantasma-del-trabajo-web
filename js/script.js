@@ -916,15 +916,55 @@ if (botonMenu && enlacesMenu) {
 // 21. CURSOR DECORATIVO DEL FANTASMA
 // --------------------------------------------------
 
-const cursorFantasma = document.querySelector(".ghost-cursor");
+// --------------------------------------------------
+// 21. CURSOR DECORATIVO DEL FANTASMA
+// --------------------------------------------------
 
-if (
-    cursorFantasma &&
-    window.matchMedia("(pointer: fine)").matches
-) {
-    document.addEventListener("mousemove", evento => {
-        cursorFantasma.style.left = `${evento.clientX}px`;
-        cursorFantasma.style.top = `${evento.clientY}px`;
+let cursorFantasma = document.querySelector(".ghost-cursor");
+
+// Crear el fantasma si todavía no existe en el HTML.
+if (!cursorFantasma) {
+    cursorFantasma = document.createElement("div");
+    cursorFantasma.className = "ghost-cursor";
+    cursorFantasma.setAttribute("aria-hidden", "true");
+    cursorFantasma.textContent = "👻";
+    document.body.appendChild(cursorFantasma);
+}
+
+if (window.matchMedia("(pointer: fine)").matches) {
+
+    let posicionX = window.innerWidth / 2;
+    let posicionY = window.innerHeight / 2;
+
+    let objetivoX = posicionX;
+    let objetivoY = posicionY;
+
+    cursorFantasma.style.position = "fixed";
+    cursorFantasma.style.left = "0";
+    cursorFantasma.style.top = "0";
+    cursorFantasma.style.fontSize = "46px";
+    cursorFantasma.style.opacity = "1";
+    cursorFantasma.style.visibility = "visible";
+    cursorFantasma.style.pointerEvents = "none";
+    cursorFantasma.style.zIndex = "999999";
+
+    document.addEventListener("mousemove", (evento) => {
+        objetivoX = evento.clientX;
+        objetivoY = evento.clientY;
+    });
+
+    function animarFantasma() {
+        posicionX += (objetivoX - posicionX) * 0.13;
+        posicionY += (objetivoY - posicionY) * 0.13;
+
+        cursorFantasma.style.transform =
+            `translate(${posicionX}px, ${posicionY}px) translate(-50%, -50%)`;
+
+        requestAnimationFrame(animarFantasma);
+    }
+
+    animarFantasma();
+}
     });
 }
 
