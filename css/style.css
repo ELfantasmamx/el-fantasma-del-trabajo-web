@@ -1444,3 +1444,25 @@ main div[id] {
     transition: none;
   }
 }
+
+/* ==========================================
+   FANTASMA QUE SIGUE EL CURSOR
+   ========================================== */
+
+.ghost-cursor {
+  position: fixed !important;
+  z-index: 99999 !important;
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+
+  font-size: 44px !important;
+  line-height: 1 !important;
+
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 4px 8px rgba(23, 63, 53, 0.25));
+
+  transition: transform 0.15s ease;
+  will-change: left, top;
+}
