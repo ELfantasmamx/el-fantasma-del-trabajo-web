@@ -1367,3 +1367,80 @@ main div[id] {
     transition-duration: .01ms !important;
   }
 }
+
+/* ==========================================
+   ANIMACIONES DE APARICIÓN DE LOS APARTADOS
+   ========================================== */
+
+.revelar {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.revelar.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Animación suave para tarjetas */
+.tarjeta,
+.recurso-card,
+.capsula-card,
+.tarjeta-valor,
+.filosofia-bloque,
+.cultura-tarjeta,
+.historia-paso,
+.investigacion-card,
+.mito-card {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.tarjeta:hover,
+.recurso-card:hover,
+.capsula-card:hover,
+.tarjeta-valor:hover,
+.filosofia-bloque:hover,
+.cultura-tarjeta:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 32px rgba(23, 63, 53, 0.12);
+}
+
+/* Fantasma que acompaña al cursor */
+.ghost-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  font-size: 27px;
+  opacity: 0;
+  will-change: transform;
+  transition: opacity 0.25s ease;
+}
+
+.has-ghost-cursor .ghost-cursor {
+  opacity: 0.9;
+}
+
+/* Respeto a usuarios que prefieren menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .revelar {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .tarjeta,
+  .recurso-card,
+  .capsula-card,
+  .tarjeta-valor,
+  .filosofia-bloque,
+  .cultura-tarjeta {
+    transition: none;
+  }
+}
