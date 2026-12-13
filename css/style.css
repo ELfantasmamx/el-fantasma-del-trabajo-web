@@ -1494,3 +1494,51 @@ main div[id] {
 .recurso-destacado {
   overflow: hidden;
 }
+
+/* ==========================================
+   VIDEOS DE PRESENTACIÓN DEL EQUIPO
+   EL FANTASMA DEL TRABAJO
+   ========================================== */
+
+.equipo-videos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+    width: 100%;
+}
+
+.equipo-video {
+    min-width: 0;
+    text-align: left;
+}
+
+.equipo-video h5 {
+    color: var(--verde-oscuro);
+    margin-bottom: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.equipo-video .video-youtube {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #000;
+}
+
+.equipo-video .video-youtube iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 650px) {
+    .equipo-videos-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+}
